@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Palette Activity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Serif Display', serif;
+    background: #1a1a1a;
+    color: #e8e4df;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .adjectives {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .adjective {
+    font-size: clamp(2.2rem, 10vw, 5rem);
+    line-height: 1.2;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .adjective:nth-child(1) { animation-delay: 0.1s; }
+  .adjective:nth-child(2) { animation-delay: 0.3s; }
+  .adjective:nth-child(3) { animation-delay: 0.5s; }
+
+  .label {
+    font-size: 0.7rem;
+    font-family: system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #666;
+    margin-top: 0.15em;
+  }
+
+  .reroll {
+    margin-top: 3rem;
+    background: none;
+    border: 1px solid #444;
+    color: #888;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    padding: 0.6em 1.6em;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.8s;
+    text-spacing-trim: unset;
+  }
+
+  .reroll:hover { border-color: #888; color: #ccc; }
+  .reroll:active { transform: scale(0.96); }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="adjectives" id="adjectives"></div>
+<button class="reroll" onclick="roll()">new words</button>
+
+<script>
+const emotional = [
+  "melancholic", "euphoric", "anxious", "serene", "nostalgic",
+  "hopeful", "lonely", "tender", "restless", "contemplative",
+  "whimsical", "defiant", "vulnerable", "proud", "wistful",
+  "fearful", "passionate", "apathetic", "grateful", "bittersweet",
+  "courageous", "mournful", "ecstatic", "conflicted", "peaceful"
+];
+
+console.log('test')
+
+const textural = [
+  "rough", "silky", "gritty", "delicate", "heavy",
+  "brittle", "fluid", "jagged", "soft", "dense",
+  "airy", "tangled", "polished", "raw", "layered",
+  "woven", "cracked", "smooth", "granular", "elastic",
+  "hollow", "sharp", "pillowy", "rigid", "weathered"
+];
+
+const tonal = [
+  "muted", "vibrant", "warm", "cool", "dim",
+  "luminous", "dusky", "saturated", "faded", "electric",
+  "earthy", "icy", "smoky", "golden", "ashen",
+  "radiant", "subdued", "fiery", "pastel", "deep",
+  "stark", "hazy", "rich", "pale", "shadowy"
+];
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function roll() {
+  const container = document.getElementById('adjectives');
+  const words = [
+    { word: pick(emotional), cat: 'emotional' },
+    { word: pick(textural), cat: 'textural' },
+    { word: pick(tonal),    cat: 'tonal' },
+  ];
+
+  container.innerHTML = words.map(w =>
+    `<div>
+      <div class="adjective">${w.word}</div>
+      <div class="label">${w.cat}</div>
+    </div>`
+  ).join('');
+}
+
+roll();
+</script>
+
+</body>
+</html>
